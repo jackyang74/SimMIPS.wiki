@@ -8,3 +8,5 @@ This document was originally written by Jacob Gorban. You can find it [here](htt
 > - Registers
 > - Operation
 > - Architecture
+
+>![architexture](https://raw.githubusercontent.com/wiki/jackyang74/MIPS-Verilog/image/peripheral/uart/architecture.png)
