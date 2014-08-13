@@ -1,4 +1,4 @@
-This document was originally written by Jacob Gorban. You can find it [here](http://opencores.com/project,uart16550).I try to make some changes on the article.
+This document was originally written by Jacob Gorban. You can find it [here](http://opencores.com/project,uart16550).I try to make some changes to it.
 </p>
 
 ### Table of Contents
