@@ -10,6 +10,7 @@ This document was originally written by Jacob Gorban. You can find it [here](htt
  - Architecture
 
 Clock freq = 1.8432MHz
+
 | Speed (bps) | Divisor|  DLL | DLM  |
 | :--:    | :--:| :--:| :--:|
 |50       |2304 | 0x00|  0x09|
