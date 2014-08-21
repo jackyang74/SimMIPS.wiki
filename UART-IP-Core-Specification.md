@@ -1,5 +1,5 @@
 This document was originally written by Jacob Gorban. You can find it [here](http://opencores.com/project,uart16550).I try to make some changes to it.
-</p>
+
 
 ### Table of Contents
  
@@ -61,7 +61,8 @@ Features:
 
 There will be a clock divisor in uart. The input clock frequency is divided by 16 to generate the time base for communucation.
 
-![对方](<img src="http://www.forkosh.com/mathtex.cgi? \Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}">)
+
+![formula](http://www.forkosh.com/mathtex.cgi?\\Large x=\\frac{a}{16})
 
 Clock freq = 1.8432MHz
 
