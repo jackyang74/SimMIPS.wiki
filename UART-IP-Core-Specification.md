@@ -220,10 +220,12 @@ The register displays the current state of the modem control lines. Also, four b
 
 ### 4.9 Divisor Latches 
 The divisor latches can be accessed by setting the 7th bit of LCR to ‘1’. You should restore this bit to ‘0’ after setting the divisor latches in order to restore access to the other registers that occupy the same addresses. The 2 bytes form one 16-bit register, which is internally accessed as a single number. You should therefore set all 2 bytes of the register to ensure normal operation. The register is set to the default value of 0 on reset, which disables all serial I/O operations in order to ensure explicit setup of the register in the software. The value set should be equal to (system clock speed) / (16 x desired baud rate).
+
 The internal counter starts to work when the LSB of DL is written, so when setting the divisor, write the MSB first and the LSB last.
 
 ### 4.10 Debug 1
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
+
 It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
 
 |Bit #  |Access |Description|
@@ -237,6 +239,7 @@ It is read only and is provided for debugging purposes of chip testing as it is 
 ### 4.11 Debug 2
 
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
+
 It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
 
 |Bit #  |Access |Description|
@@ -285,6 +288,7 @@ Remember that (Input Clock Speed)/(Divisor Latch value) = 16 x the communication
 
 ## 6 Architecture
 The core implements the WISNBONE SoC bus interface for communication with the system. It has an 8-bit data bus for compatibility reason. The core requires one interrupt. It requires 2 pads in the chip (serial in and serial out) and, optionally, another six modem control signals, which can otherwise be implemented using general purpose I/Os on the chip.
+
 The block diagram of the core is on the following page.
 
 ![architexture](https://raw.githubusercontent.com/wiki/jackyang74/MIPS-Verilog/image/peripheral/uart/architecture.png)
