@@ -251,10 +251,15 @@ It is read only and is provided for debugging purposes of chip testing as it is 
 
 ## 5 Operation
 This UART core is very similar in operation to the standard 16550 UART chip with the main exception being that only the FIFO mode is supported. The scratch register is removed, as it serves no purpose.
+
 This core can operate in 8-bit data bus mode or in 32-bit bus mode, which is now the default mode.
+
 The 32-bit mode is fully WISHBONE compatible and it uses the WISHBONE [SEL_I] signal to properly receive and return 8-bit data on 32-bit data bus. The 8-bit version might have problems in various WISHBONE implementations because a 32-bit master reading from 8-bit bus can expect data on different bytes of the 4-byte word, depending on the register address.
+
 Also, in 32-bit data bus mode, the [ADR_I] is 5 and not 3 bits wide.  
+
 In addition, in the 32-bit data bus mode a debug interface is present in the system. This interface has 2 32-bit registers that can be read to provide non-intrusive look into the core’s registers and other internal values of importance. 
+
 The selection between 32- and 8-bits data bus  modes is performed by defining DATA_BUS_WIDTH_8 in uart_defines.v, uart_top.v or on the compiler/synthesizer tool command line. 
 
 ### 5.1 Initialization 
