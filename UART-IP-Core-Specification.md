@@ -96,6 +96,10 @@ According to the chart below, the suggested clock frequency is 1.8432 MHz. You c
 |Line Status 							|5	|8	|R	|Status information|
 |Modem Status							|6	|8	|R	|Modem Status|
 
+In addition, there are 2 Clock Divisor registers that together form one 16-bit. 
+The registers can be accessed when the 7th (DLAB) bit of the Line Control Register is set to ‘1’. At this time the above registers at addresses 0-1 can’t be accessed.
+
+
 ## Architecture
 
 ![architexture](https://raw.githubusercontent.com/wiki/jackyang74/MIPS-Verilog/image/peripheral/uart/architecture.png)
