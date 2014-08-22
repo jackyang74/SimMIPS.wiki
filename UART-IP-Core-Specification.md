@@ -261,18 +261,18 @@ The selection between 32- and 8-bits data bus  modes is performed by defining DA
 
 Upon reset the core performs the following tasks:
 
-•   The receiver and transmitter FIFOs are cleared.
-•   The receiver and transmitter shift registers are cleared
-•   The Divisor Latch register is set to 0.
-•   The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit. 
-•   All interrupts are disabled in the Interrupt Enable Register.
+-The receiver and transmitter FIFOs are cleared.
+-The receiver and transmitter shift registers are cleared
+-The Divisor Latch register is set to 0.
+-The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit. 
+-All interrupts are disabled in the Interrupt Enable Register.
 
 For proper operation, perform the following:
-•   Set the Line Control Register to the desired line control parameters. Set bit 7 to ‘1’ to allow access to the Divisor Latches.
-•   Set the Divisor Latches, MSB first, LSB next. 
-•   Set bit 7 of LCR to ‘0’ to disable access to Divisor Latches. At this time the transmission engine starts working and data can be sent and received.
-•   Set the FIFO trigger level. Generally, higher trigger level values produce less interrupt to the system, so setting it to 14 bytes is recommended if the system responds fast enough.
-•   Enable desired interrupts by setting appropriate bits in the Interrupt Enable register.
+-Set the Line Control Register to the desired line control parameters. Set bit 7 to ‘1’ to allow access to the Divisor Latches.
+-Set the Divisor Latches, MSB first, LSB next. 
+-Set bit 7 of LCR to ‘0’ to disable access to Divisor Latches. At this time the transmission engine starts working and data can be sent and received.
+-Set the FIFO trigger level. Generally, higher trigger level values produce less interrupt to the system, so setting it to 14 bytes is recommended if the system responds fast enough.
+-Enable desired interrupts by setting appropriate bits in the Interrupt Enable register.
 Remember that (Input Clock Speed)/(Divisor Latch value) = 16 x the communication baud rate. Since the protocol is asynchronous and the sampling of the bits is performed in the perceived middle of the bit time, it is highly immune to small differences in the clocks of the sending and receiving sides, yet no such assumption should be made when calculating the Divisor Latch values.
 
 
