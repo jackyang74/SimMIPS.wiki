@@ -147,75 +147,75 @@ Reset Value: C1h
 ### 4.4 FIFO Control Register (FCR)
 The FCR allows selection of the FIFO trigger level (the number of bytes in FIFO required to enable the Received Data Available interrupt).  In addition, the FIFOs can be cleared using this register. 
 
-|Bit #	|Access	|Description|
-|:--	|:--	|:--		|
-|0		|W		|Ignored (Used to enable FIFOs in NS16550D). Since this UART only supports FIFO mode, this bit is ignored.|
-|1		|W		|Writing a ‘1’ to bit 1 clears the Receiver FIFO and resets its logic. But it doesn’t clear the shift register, i.e. receiving of the current character continues.|
-|2		|W		|Writing a ‘1’ to bit 2 clears the Transmitter FIFO and resets its logic. The shift register is not cleared, i.e. transmitting of the current character continues.|
-|5-3	|W		|Ignored|
-|7-6	|W		|Define the Receiver FIFO Interrupt trigger level|
+|Bit #  |Access |Description|
+|:--    |:--    |:--        |
+|0      |W      |Ignored (Used to enable FIFOs in NS16550D). Since this UART only supports FIFO mode, this bit is ignored.|
+|1      |W      |Writing a ‘1’ to bit 1 clears the Receiver FIFO and resets its logic. But it doesn’t clear the shift register, i.e. receiving of the current character continues.|
+|2      |W      |Writing a ‘1’ to bit 2 clears the Transmitter FIFO and resets its logic. The shift register is not cleared, i.e. transmitting of the current character continues.|
+|5-3    |W      |Ignored|
+|7-6    |W      |Define the Receiver FIFO Interrupt trigger level|
 
-|Bit7-8	|the num of bytes for trigger level|
-|:--:	|:--:		|
-|00		|1 byte		|
-|01 	|4 bytes	|
-|10		|8 bytes	|
-|11 	|14 bytes	|
+|Bit7-8 |the num of bytes for trigger level|
+|:--:   |:--:       |
+|00     |1 byte     |
+|01     |4 bytes    |
+|10     |8 bytes    |
+|11     |14 bytes   |
 
 Reset Value : 11000000b
 
 ### 4.5 Line Control Register (LCR)
 The line control register allows the specification of the format of the asynchronous data communication used. A bit in the register also allows access to the Divisor Latches, which define the baud rate. Reading from the register is allowed to check the current settings of the communication.
-|Bit #	|Access	|Description|
-|:--	|:--|:--|
-|1-0	|RW	|Select number of bits in each character <br>		‘00’ – 5 bits <br>  	‘01’ – 6 bits <br>	‘10’ – 7 bits<br>	‘11’ – 8 bits|
-|2		|RW	|Specify the number of generated stop bits<br>		‘0’ – 1 stop bit<br>	‘1’ – 1.5 stop bits when 5-bit character length selected and 2 bits otherwise<br>	Note that the receiver always checks the first stop bit only.|
-|3		|RW	|Parity Enable<br>		‘0’ – No parity<br>		‘1’ – Parity bit is generated on each outgoing character and is checked on each incoming one.|
-|4		|RW	|Even Parity select<br>		‘0’ – Odd number of ‘1’ is transmitted and checked in each word (data and parity combined). In other words, if the data has an even number of ‘1’ in it, then the parity bit is ‘1’.<br>	<br>	‘1’ – Even number of ‘1’ is transmitted in each word.|
-|5		|RW	|Stick Parity bit.<br>		‘0’ – Stick Parity disabled<br>		‘1’ - If bits 3 and 4 are logic ‘1’, the parity bit is transmitted and checked as logic ‘0’. If bit 3 is ‘1’ and bit 4 is ‘0’ then the parity bit is transmitted and checked as ‘1’.|
-|6		|RW	|Break Control bit<br>		‘1’ – the serial out is forced into logic ‘0’ (break state).<br>	‘0’ – break is disabled|
-|7		|RW	|Divisor Latch Access bit.<br>		‘1’ – The divisor latches can be accessed<br>	‘0’ – The normal registers are accessed|
+|Bit #  |Access |Description|
+|:--    |:--|:--|
+|1-0    |RW |Select number of bits in each character <br>       ‘00’ – 5 bits <br>      ‘01’ – 6 bits <br>  ‘10’ – 7 bits<br>   ‘11’ – 8 bits|
+|2      |RW |Specify the number of generated stop bits<br>      ‘0’ – 1 stop bit<br>    ‘1’ – 1.5 stop bits when 5-bit character length selected and 2 bits otherwise<br>   Note that the receiver always checks the first stop bit only.|
+|3      |RW |Parity Enable<br>      ‘0’ – No parity<br>     ‘1’ – Parity bit is generated on each outgoing character and is checked on each incoming one.|
+|4      |RW |Even Parity select<br>     ‘0’ – Odd number of ‘1’ is transmitted and checked in each word (data and parity combined). In other words, if the data has an even number of ‘1’ in it, then the parity bit is ‘1’.<br>    <br>    ‘1’ – Even number of ‘1’ is transmitted in each word.|
+|5      |RW |Stick Parity bit.<br>      ‘0’ – Stick Parity disabled<br>     ‘1’ - If bits 3 and 4 are logic ‘1’, the parity bit is transmitted and checked as logic ‘0’. If bit 3 is ‘1’ and bit 4 is ‘0’ then the parity bit is transmitted and checked as ‘1’.|
+|6      |RW |Break Control bit<br>      ‘1’ – the serial out is forced into logic ‘0’ (break state).<br>    ‘0’ – break is disabled|
+|7      |RW |Divisor Latch Access bit.<br>      ‘1’ – The divisor latches can be accessed<br>   ‘0’ – The normal registers are accessed|
 Reset Value: 00000011b
 
 ### 4.6 Modem Control Register (MCR)
 The modem control register allows transferring control signals to a modem connected to the UART.
 
-|Bit #	|Access	|Description|
+|Bit #  |Access |Description|
 |:--|:--|:--|
-|0	|W	|Data Terminal Ready (DTR) signal control<br>	‘0’ – DTR is ‘1’<br>	‘1’ – DTR is ‘0’|
-|1	|W	|Request To Send (RTS) signal control<br>		‘0’ – RTS is ‘1’<br>	‘1’ – RTS is ‘0’|
-|2	|W	|Out1. In loopback mode, connected Ring Indicator (RI) signal input
-|3	|W	|Out2. In loopback mode, connected to Data Carrier Detect (DCD) input.
-|4	|W	|Loopback mode<br>	‘0’ – normal operation<br>	‘1’ – loopback mode. When in loopback mode, the Serial Output Signal (STX_PAD_O) is set to logic ‘1’. The signal of the transmitter shift register is internally connected to the input of the receiver shift register.<br>The following connections are made:<br><br>	DTR ->DSR <br>RTS ->CTS<br>	Out1 ->RI <br>	Out2 ->DCD |
-|7-5|W	|Ignored|
+|0  |W  |Data Terminal Ready (DTR) signal control<br>   ‘0’ – DTR is ‘1’<br>    ‘1’ – DTR is ‘0’|
+|1  |W  |Request To Send (RTS) signal control<br>       ‘0’ – RTS is ‘1’<br>    ‘1’ – RTS is ‘0’|
+|2  |W  |Out1. In loopback mode, connected Ring Indicator (RI) signal input
+|3  |W  |Out2. In loopback mode, connected to Data Carrier Detect (DCD) input.
+|4  |W  |Loopback mode<br>  ‘0’ – normal operation<br>  ‘1’ – loopback mode. When in loopback mode, the Serial Output Signal (STX_PAD_O) is set to logic ‘1’. The signal of the transmitter shift register is internally connected to the input of the receiver shift register.<br>The following connections are made:<br><br>  DTR ->DSR <br>RTS ->CTS<br> Out1 ->RI <br>  Out2 ->DCD |
+|7-5|W  |Ignored|
 
 Reset Value: 0
 
 ### 4.7 Line Status Register (LSR)
-|Bit #	|Access	|Description|
+|Bit #  |Access |Description|
 |:--|:--|:--|
-|0	|R	|Data Ready (DR) indicator. <br>	‘0’ – No characters in the FIFO<br>	‘1’ – At least one character has been received and is in the FIFO.|
-|1	|R	|Overrun Error (OE) indicator<br>	‘1’ – If the FIFO is full and another character has been received in the receiver shift register. If another character is starting to arrive, it will overwrite the data in the shift register but the FIFO will remain intact. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>	‘0’ – No overrun state|
-|2	|R	|Parity Error (PE) indicator<br>	‘1’ – The character that is currently at the top of the FIFO has been received with parity error. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>	‘0’ – No parity error in the current character|
-|3	|R	|Framing Error (FE) indicator<br>	‘1’ – The received character at the top of the FIFO did not have a valid stop bit. Of course, generally, it might be that all the following data is corrupt. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>	‘0’ – No framing error in the current character |
-|4	|R	|Break Interrupt (BI) indicator<br>	‘1’ –A break condition has been reached in the current character. The break occurs when the line is held in logic 0 for a time of one character (start bit + data + parity + stop bit). In that case, one zero character enters the FIFO and the UART waits for a valid start bit to receive next character. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>	‘0’ – No break condition in the current character|
-|5	|R	|Transmit FIFO is empty.<br>	‘1’ – The transmitter FIFO is empty. Generates Transmitter Holding Register Empty interrupt. The bit is cleared when data is being been written to the transmitter FIFO.<br>	‘0’ – Otherwise|
-|6	|R	|Transmitter Empty indicator.<br>	‘1’ – Both the transmitter FIFO and transmitter shift register are empty. The bit is cleared when data is being been written to the transmitter FIFO.<br>	‘0’ – Otherwise|
-|7	|R	|‘1’ – At least one parity error, framing error or break indications have been received and are inside the FIFO. The bit is cleared upon reading from the register.<br>		‘0’ – Otherwise.|
+|0  |R  |Data Ready (DR) indicator. <br>    ‘0’ – No characters in the FIFO<br> ‘1’ – At least one character has been received and is in the FIFO.|
+|1  |R  |Overrun Error (OE) indicator<br>   ‘1’ – If the FIFO is full and another character has been received in the receiver shift register. If another character is starting to arrive, it will overwrite the data in the shift register but the FIFO will remain intact. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>    ‘0’ – No overrun state|
+|2  |R  |Parity Error (PE) indicator<br>    ‘1’ – The character that is currently at the top of the FIFO has been received with parity error. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>  ‘0’ – No parity error in the current character|
+|3  |R  |Framing Error (FE) indicator<br>   ‘1’ – The received character at the top of the FIFO did not have a valid stop bit. Of course, generally, it might be that all the following data is corrupt. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>   ‘0’ – No framing error in the current character |
+|4  |R  |Break Interrupt (BI) indicator<br> ‘1’ –A break condition has been reached in the current character. The break occurs when the line is held in logic 0 for a time of one character (start bit + data + parity + stop bit). In that case, one zero character enters the FIFO and the UART waits for a valid start bit to receive next character. The bit is cleared upon reading from the register. Generates Receiver Line Status interrupt.<br>   ‘0’ – No break condition in the current character|
+|5  |R  |Transmit FIFO is empty.<br>    ‘1’ – The transmitter FIFO is empty. Generates Transmitter Holding Register Empty interrupt. The bit is cleared when data is being been written to the transmitter FIFO.<br>    ‘0’ – Otherwise|
+|6  |R  |Transmitter Empty indicator.<br>   ‘1’ – Both the transmitter FIFO and transmitter shift register are empty. The bit is cleared when data is being been written to the transmitter FIFO.<br>   ‘0’ – Otherwise|
+|7  |R  |‘1’ – At least one parity error, framing error or break indications have been received and are inside the FIFO. The bit is cleared upon reading from the register.<br>     ‘0’ – Otherwise.|
 
 ### 4.8 Modem Status Register (MSR)
 The register displays the current state of the modem control lines. Also, four bits also provide an indication in the state of one of the modem status lines. These bits are set to ‘1’ when a change in corresponding line has been detected and they are reset when the register is being read.
 
-|Bit #	|Access	|Description|
+|Bit #  |Access |Description|
 |:--|:--|:--|
-|0	|R	|Delta Clear To Send (DCTS) indicator<br>	‘1’ – The CTS line has changed its state.|
-|1	|R	|Delta Data Set Ready (DDSR) indicator<br>	‘1’ – The DSR line has changed its state.|
-|2	|R	|Trailing Edge of Ring Indicator (TERI) detector. The RI line has changed its state from low to high state.|
-|3	|R	|Delta Data Carrier Detect (DDCD) indicator<br>	‘1’ – The DCD line has changed its state.|
-|4	|R	|Complement of the CTS input or equals to RTS in loopback mode.|
-|5	|R	|Complement of the DSR input or equals to DTR in loopback mode.|
-|6	|R	|Complement of the RI input or equals to Out1 in loopback mode.|
-|7	|R	|Complement of the DCD input or equals to Out2 in loopback mode.|
+|0  |R  |Delta Clear To Send (DCTS) indicator<br>   ‘1’ – The CTS line has changed its state.|
+|1  |R  |Delta Data Set Ready (DDSR) indicator<br>  ‘1’ – The DSR line has changed its state.|
+|2  |R  |Trailing Edge of Ring Indicator (TERI) detector. The RI line has changed its state from low to high state.|
+|3  |R  |Delta Data Carrier Detect (DDCD) indicator<br> ‘1’ – The DCD line has changed its state.|
+|4  |R  |Complement of the CTS input or equals to RTS in loopback mode.|
+|5  |R  |Complement of the DSR input or equals to DTR in loopback mode.|
+|6  |R  |Complement of the RI input or equals to Out1 in loopback mode.|
+|7  |R  |Complement of the DCD input or equals to Out2 in loopback mode.|
 
 ### 4.9 Divisor Latches 
 The divisor latches can be accessed by setting the 7th bit of LCR to ‘1’. You should restore this bit to ‘0’ after setting the divisor latches in order to restore access to the other registers that occupy the same addresses. The 2 bytes form one 16-bit register, which is internally accessed as a single number. You should therefore set all 2 bytes of the register to ensure normal operation. The register is set to the default value of 0 on reset, which disables all serial I/O operations in order to ensure explicit setup of the register in the software. The value set should be equal to (system clock speed) / (16 x desired baud rate).
@@ -225,28 +225,28 @@ The internal counter starts to work when the LSB of DL is written, so when setti
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
 It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
 
-|Bit #	|Access	|Description|
+|Bit #  |Access |Description|
 |:--|:--|:--|
-|7-0	|R	|Line Status Register value.|
-|11-8	|R	|Interrupt Enable Register value (bits 3-0).|
-|15-12	|R	|Interrupt Identifier Register value (bits 3-0).|
-|23-16	|R	|Line Control Register value.|
-|31-24	|R	|Modem Status Register value.|
+|7-0    |R  |Line Status Register value.|
+|11-8   |R  |Interrupt Enable Register value (bits 3-0).|
+|15-12  |R  |Interrupt Identifier Register value (bits 3-0).|
+|23-16  |R  |Line Control Register value.|
+|31-24  |R  |Modem Status Register value.|
 
 ### 4.11 Debug 2
 
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
 It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
 
-|Bit #	|Access	|Description|
+|Bit #  |Access |Description|
 |:--|:--|:--|
-|2-0	|R	|Transmitter FSM state|
-|7-3	|R	|Number of characters in Transmitter FIFO (tf_count)|
-|11-8	|R	|Receiver FSM state|
-|16-12	|R	|Number of characters in Receiver FIFO (rf_count)|
-|18-17	|R	|Modem Control Register value (bits 4-0)|
-|23-19	|R	|FIFO Control Register value (bits 7-6)|
-|31-24	|R	|Reserved. Returned value is 0.|
+|2-0    |R  |Transmitter FSM state|
+|7-3    |R  |Number of characters in Transmitter FIFO (tf_count)|
+|11-8   |R  |Receiver FSM state|
+|16-12  |R  |Number of characters in Receiver FIFO (rf_count)|
+|18-17  |R  |Modem Control Register value (bits 4-0)|
+|23-19  |R  |FIFO Control Register value (bits 7-6)|
+|31-24  |R  |Reserved. Returned value is 0.|
 
 ## 5 Operation
 This UART core is very similar in operation to the standard 16550 UART chip with the main exception being that only the FIFO mode is supported. The scratch register is removed, as it serves no purpose.
@@ -260,18 +260,18 @@ The selection between 32- and 8-bits data bus  modes is performed by defining DA
 
 Upon reset the core performs the following tasks:
 
-•	The receiver and transmitter FIFOs are cleared.
-•	The receiver and transmitter shift registers are cleared
-•	The Divisor Latch register is set to 0.
-•	The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit. 
-•	All interrupts are disabled in the Interrupt Enable Register.
+•   The receiver and transmitter FIFOs are cleared.
+•   The receiver and transmitter shift registers are cleared
+•   The Divisor Latch register is set to 0.
+•   The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit. 
+•   All interrupts are disabled in the Interrupt Enable Register.
 
 For proper operation, perform the following:
-•	Set the Line Control Register to the desired line control parameters. Set bit 7 to ‘1’ to allow access to the Divisor Latches.
-•	Set the Divisor Latches, MSB first, LSB next. 
-•	Set bit 7 of LCR to ‘0’ to disable access to Divisor Latches. At this time the transmission engine starts working and data can be sent and received.
-•	Set the FIFO trigger level. Generally, higher trigger level values produce less interrupt to the system, so setting it to 14 bytes is recommended if the system responds fast enough.
-•	Enable desired interrupts by setting appropriate bits in the Interrupt Enable register.
+•   Set the Line Control Register to the desired line control parameters. Set bit 7 to ‘1’ to allow access to the Divisor Latches.
+•   Set the Divisor Latches, MSB first, LSB next. 
+•   Set bit 7 of LCR to ‘0’ to disable access to Divisor Latches. At this time the transmission engine starts working and data can be sent and received.
+•   Set the FIFO trigger level. Generally, higher trigger level values produce less interrupt to the system, so setting it to 14 bytes is recommended if the system responds fast enough.
+•   Enable desired interrupts by setting appropriate bits in the Interrupt Enable register.
 Remember that (Input Clock Speed)/(Divisor Latch value) = 16 x the communication baud rate. Since the protocol is asynchronous and the sampling of the bits is performed in the perceived middle of the bit time, it is highly immune to small differences in the clocks of the sending and receiving sides, yet no such assumption should be made when calculating the Divisor Latch values.
 
 
