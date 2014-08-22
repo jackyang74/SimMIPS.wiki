@@ -99,6 +99,41 @@ According to the chart below, the suggested clock frequency is 1.8432 MHz. You c
 In addition, there are 2 Clock Divisor registers that together form one 16-bit. 
 The registers can be accessed when the 7th (DLAB) bit of the Line Control Register is set to ‘1’. At this time the above registers at addresses 0-1 can’t be accessed.
 
+|Name	|Address	|Width	|Access	|Description|
+|:--|:-:|:-:|:-:|:--|
+|Divisor Latch Byte 1 (LSB)	|0	|8	|RW	|The LSB of the divisor latch|
+|Divisor Latch Byte 2		|1	|8	|RW	|The MSB of the divisor latch|
+
+When using 32-bit data bus interface, additional read-only registers are available for debug purposes:
+
+|Name	|Address	|Width	|Access	|Description|
+|:--|:-:|:-:|:-:|:--|
+|Debug 1 	|8	|32	|R	|First debug register|
+|Debug 2	|12	|32	|R	|Second debug register|
+
+
+### 4.2 Interrupt Enable Register (IER)
+This register allows enabling and disabling interrupt generation by the UART.
+
+|Bit #	|Access	|Description|
+|:--|:-:|:--|
+|0	|RW	|Received Data available interrupt
+	‘0’ – disabled
+	‘1’ – enabled|
+|1	|RW	|Transmitter Holding Register empty interrupt
+	‘0’ – disabled
+	‘1’ – enabled|
+|2	|RW	Receiver Line Status Interrupt
+	‘0’ – disabled
+	‘1’ – enabled|
+|3	|RW	|Modem Status Interrupt
+	‘0’ – disabled
+	‘1’ – enabled|
+|7-4|	RW	|Reserved. Should be logic ‘0’.|
+
+Reset Value: 00h
+
+
 
 ## Architecture
 
