@@ -166,6 +166,7 @@ Reset Value : 11000000b
 
 ### 4.5 Line Control Register (LCR)
 The line control register allows the specification of the format of the asynchronous data communication used. A bit in the register also allows access to the Divisor Latches, which define the baud rate. Reading from the register is allowed to check the current settings of the communication.
+
 |Bit #  |Access |Description|
 |:--    |:--|:--|
 |1-0    |RW |Select number of bits in each character <br>       ‘00’ – 5 bits <br>      ‘01’ – 6 bits <br>  ‘10’ – 7 bits<br>   ‘11’ – 8 bits|
