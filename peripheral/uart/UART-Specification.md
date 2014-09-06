@@ -2,7 +2,7 @@ This document was originally written by Jacob Gorban. You can find it [here](htt
 
 
 ## Table of Contents
- 
+
  - Introduction
  - IO ports
  - Registers
@@ -59,7 +59,7 @@ Features:
 
 ## 3. Clocks
 
-There will be a clock divisor in UART. The input clock frequency is divided by 16 to generate the time base for communication. 
+There will be a clock divisor in UART. The input clock frequency is divided by 16 to generate the time base for communication.
 
 Formula is:
 
@@ -96,7 +96,7 @@ According to the chart below, the suggested clock frequency is 1.8432 MHz. You c
 |Line Status                            |5  |8  |R  |Status information|
 |Modem Status                           |6  |8  |R  |Modem Status|
 
-In addition, there are 2 Clock Divisor registers that together form one 16-bit. 
+In addition, there are 2 Clock Divisor registers that together form one 16-bit.
 The registers can be accessed when the 7th (DLAB) bit of the Line Control Register is set to ‘1’. At this time the above registers at addresses 0-1 can’t be accessed.
 
 |Name   |Address    |Width  |Access |Description|
@@ -127,7 +127,7 @@ Reset Value: 00h
 
 ### 4.3 Interrupt Identification Register (IIR)
 
-The IIR enables the programmer to retrieve what is the current highest priority pending interrupt. 
+The IIR enables the programmer to retrieve what is the current highest priority pending interrupt.
 **Bit 0** indicates that an interrupt is pending when it’s logic ‘0’. When it’s ‘1’ – no interrupt is pending.
 The following table displays the list of possible interrupts along with the bits they enable, priority, and their source and reset control.
 
@@ -145,7 +145,7 @@ The following table displays the list of possible interrupts along with the bits
 Reset Value: C1h
 
 ### 4.4 FIFO Control Register (FCR)
-The FCR allows selection of the FIFO trigger level (the number of bytes in FIFO required to enable the Received Data Available interrupt).  In addition, the FIFOs can be cleared using this register. 
+The FCR allows selection of the FIFO trigger level (the number of bytes in FIFO required to enable the Received Data Available interrupt).  In addition, the FIFOs can be cleared using this register.
 
 |Bit #  |Access |Description|
 |:--    |:--    |:--        |
@@ -218,7 +218,7 @@ The register displays the current state of the modem control lines. Also, four b
 |6  |R  |Complement of the RI input or equals to Out1 in loopback mode.|
 |7  |R  |Complement of the DCD input or equals to Out2 in loopback mode.|
 
-### 4.9 Divisor Latches 
+### 4.9 Divisor Latches
 The divisor latches can be accessed by setting the 7th bit of LCR to ‘1’. You should restore this bit to ‘0’ after setting the divisor latches in order to restore access to the other registers that occupy the same addresses. The 2 bytes form one 16-bit register, which is internally accessed as a single number. You should therefore set all 2 bytes of the register to ensure normal operation. The register is set to the default value of 0 on reset, which disables all serial I/O operations in order to ensure explicit setup of the register in the software. The value set should be equal to (system clock speed) / (16 x desired baud rate).
 
 The internal counter starts to work when the LSB of DL is written, so when setting the divisor, write the MSB first and the LSB last.
@@ -226,7 +226,7 @@ The internal counter starts to work when the LSB of DL is written, so when setti
 ### 4.10 Debug 1
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
 
-It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
+It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour.
 
 |Bit #  |Access |Description|
 |:--|:--|:--|
@@ -240,7 +240,7 @@ It is read only and is provided for debugging purposes of chip testing as it is 
 
 This register is only available when the core has 32-bit data bus and 5-bit address bus.
 
-It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour. 
+It is read only and is provided for debugging purposes of chip testing as it is not part of the original UART16550 device specifications. Reading from the does not influence core’s bahaviour.
 
 |Bit #  |Access |Description|
 |:--|:--|:--|
@@ -261,24 +261,24 @@ The 32-bit mode is fully WISHBONE compatible and it uses the WISHBONE [SEL_I] si
 
 Also, in 32-bit data bus mode, the [ADR_I] is 5 and not 3 bits wide.  
 
-In addition, in the 32-bit data bus mode a debug interface is present in the system. This interface has 2 32-bit registers that can be read to provide non-intrusive look into the core’s registers and other internal values of importance. 
+In addition, in the 32-bit data bus mode a debug interface is present in the system. This interface has 2 32-bit registers that can be read to provide non-intrusive look into the core’s registers and other internal values of importance.
 
-The selection between 32- and 8-bits data bus  modes is performed by defining DATA_BUS_WIDTH_8 in uart_defines.v, uart_top.v or on the compiler/synthesizer tool command line. 
+The selection between 32- and 8-bits data bus  modes is performed by defining DATA_BUS_WIDTH_8 in uart_defines.v, uart_top.v or on the compiler/synthesizer tool command line.
 
-### 5.1 Initialization 
+### 5.1 Initialization
 
 Upon reset the core performs the following tasks:
 
 * The receiver and transmitter FIFOs are cleared.
 * The receiver and transmitter shift registers are cleared
 * The Divisor Latch register is set to 0.
-* The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit. 
+* The Line Control Register is set to communication of 8 bits of data, no parity, 1 stop bit.
 * All interrupts are disabled in the Interrupt Enable Register.
 
 For proper operation, perform the following:
 
 * Set the Line Control Register to the desired line control parameters. Set bit 7 to ‘1’ to allow access to the Divisor Latches.
-* Set the Divisor Latches, MSB first, LSB next. 
+* Set the Divisor Latches, MSB first, LSB next.
 * Set bit 7 of LCR to ‘0’ to disable access to Divisor Latches. At this time the transmission engine starts working and data can be sent and received.
 * Set the FIFO trigger level. Generally, higher trigger level values produce less interrupt to the system, so setting it to 14 bytes is recommended if the system responds fast enough.
 * Enable desired interrupts by setting appropriate bits in the Interrupt Enable register.
@@ -291,4 +291,4 @@ The core implements the WISNBONE SoC bus interface for communication with the sy
 
 The block diagram of the core is on the following page.
 
-![architexture](https://raw.githubusercontent.com/wiki/jackyang74/MIPS-Verilog/image/peripheral/uart/architecture.png)
+![architexture](httpshttps://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/uart/architecture.png)
