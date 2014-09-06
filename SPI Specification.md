@@ -123,7 +123,7 @@ a slave device and an input to a master device.
 ## 3.2 Serial Peripheral Control Register [SPCR] ##
 
 |Bit #| Access| Description|
-|:-|:-:|:-|
+|:--|:-:|:--|
 |7  | R/W | SPIE|
 |6  | R/W | SPE|
 |5  | R/W | Reserved|
@@ -173,7 +173,7 @@ Register for more information.
 ## 3.3 Serial Peripheral Status Register [SPSR] ##
 
 |Bit #| Access| Description|
-|:-- |:--|:--|
+|:--|:--|:--|
 |7  |R/W |SPIF|
 |6  |R/W |WCOL|
 |5:4|R   |Reserved|
@@ -208,7 +208,7 @@ The Read FIFO Full and Read FIFO empty bits show the status of the read FIFO.
 ## 3.4 Serial Peripheral Data Register [SPDR] ##
 
 |Bit #| Access| Description|
-|:-|:-|:-|
+|:--|:--|:--|
 |7:0  |W |Write Buffer|
 |7:0  |R |Read  Buffer|
 
@@ -233,7 +233,7 @@ where the SPI bus is used to transfer data only (e.g. when accessing a DAC).
 ## 3.5 Serial Peripheral Extensions Register [SPER] ##
 
 |Bit # |Access|Description|
-|:-|:-|:-|
+|:--|:--|:--|
 |7:6   |R/W   |ICNT|
 |5:2   |R/W   |Reserved|
 |1:0   |R/W   |ESPR|
@@ -276,7 +276,7 @@ bits. When ESPR = ‘00’ the original M68HC11 coding is used.
 ## 3.6 Serial Peripheral Slave Select Register(SPSSR) ##
 
 |Bit #| Access| Description|
-|:-|:-|:-|
+|:--|:--|:--|
 |7:4|R/W |Reserved|
 |3:0|R/W |SSL|
 
@@ -338,7 +338,7 @@ transmit and receive data, it is important to keep the Read Buffer aligned. The 
 way to do this is to perform a number of dummy reads equal to the amount of bytes
 transmitted modulo 4.
 
-![formula](http://chart.googleapis.com/chart?cht=tx&chl=\\Large sdf mod 4)
+![formula](http://chart.googleapis.com/chart?cht=tx&chl=\\Large Ndummy_reads = Ntransmitted_bytes mod 4)
 
 
 Note that a maximum sequence of 4 bytes can be stored in the Read Buffer before the
