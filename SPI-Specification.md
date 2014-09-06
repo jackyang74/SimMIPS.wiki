@@ -42,7 +42,7 @@ The core features an 8 bit wishbone interface.
 |we_i   |1| Input |Write enable|
 |dat_o  |8| Output|Data output|
 |ack_o  |1| Output|Normal bus termination|
-** NOTE: We don't use signal sel_i, so please notice the adr_i input when you add the simple-spi to you system.**
+**NOTE: We don't use signal sel_i, so please notice the adr_i input when you add the simple-spi to you system.**
 
 ### 2.1.1 clk_i ###
 All internal WISHBONE logic is registered to the rising edge of the [clk_i] clock
@@ -139,15 +139,15 @@ When the Serial Peripheral Interrupt Enable is set (‘1’) and the Serial Peri
 Interrupt Flag in the status register is set, the host is interrupted. Setting this bit while
 the SPIF flag is set generates an interrupt.
 
-  ‘0’ = SPI interrupts disabled </br>
-  ‘1’ = SPI interrupts enabled </br>
+  ‘0’ = SPI interrupts disabled <br>
+  ‘1’ = SPI interrupts enabled <br>
 
 ### 3.2.2 SPE – Serial Peripheral Enable ###
 When the Serial Peripheral Enable bit is set (‘1’), the core is enabled. When it is
 cleared (‘0’), the core is disabled. The core only transfers data when the core is
 enabled.
 
-‘0’ = SPI core disabled </br>
+‘0’ = SPI core disabled <br>
 ‘1’ = SPI core enabled
 
 ### 3.2.3 MSTR – Master Mode Select ###
@@ -155,7 +155,7 @@ When the Master Mode Select bit is set (‘1’), the core is a master device. W
 cleared (‘0’), it is a slave device. Currently only master mode is supported. This bit is
 set, and can not be cleared.
 
-‘0’ = Slave mode </br>
+‘0’ = Slave mode <br>
 ‘1’ = Master mode
 
 ### 3.2.4 CPOL – Clock Polarity ###
@@ -271,7 +271,7 @@ bits. When ESPR = ‘00’ the original M68HC11 coding is used.
 |10  |11 | 4096|
 |11  |xx | Reserved|
 
-** NOTE: Do not use the reserved ‘11xx’ values;using those leads to unpredictable results**
+**NOTE: Do not use the reserved ‘11xx’ values;using those leads to unpredictable results**
 
 ## 3.6 Serial Peripheral Slave Select Register(SPSSR) ##
 
