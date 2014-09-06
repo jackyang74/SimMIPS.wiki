@@ -42,9 +42,7 @@ The core features an 8 bit wishbone interface.
 |we_i   |1| Input |Write enable|
 |dat_o  |8| Output|Data output|
 |ack_o  |1| Output|Normal bus termination|
-
-** NOTE: We don't use signal sel_i, so please notice the adr_i input when you
-add the simple-spi to you system. **
+** NOTE: We don't use signal sel_i, so please notice the adr_i input when you add the simple-spi to you system.**
 
 ### 2.1.1 clk_i ###
 All internal WISHBONE logic is registered to the rising edge of the [clk_i] clock
