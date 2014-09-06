@@ -113,7 +113,7 @@ a slave device and an input to a master device.
 ## 3.1 Registers List ##
 
 |Name |adr_i[1:0] |Width |Access |Description|
-|:--  |:-:  |:-:|:--  |:-|
+|:--  |:-:  |:-:|:--  |:--|
 |SPCR |0x00 |8  | R/W |Control Register|
 |SPSR |0x01 |8  | R/W |Status Register|
 |SPDR |0x02 |8  | R/W |Data Register|
@@ -173,7 +173,7 @@ Register for more information.
 ## 3.3 Serial Peripheral Status Register [SPSR] ##
 
 |Bit #| Access| Description|
-|:-|:-|:-|
+|:-- |:--|:--|
 |7  |R/W |SPIF|
 |6  |R/W |WCOL|
 |5:4|R   |Reserved|
