@@ -182,7 +182,7 @@ Register for more information.
 |1  |R   |RFFULL|
 |0  |R   |RFEMPTY|
 
-__ Reset Value: 0x05 __
+__Reset Value: 0x05__
 
 ### 3.3.1 SPIF – Serial Peripheral Interrupt Flag ###
 The Serial Peripheral Interrupt Flag is set upon completion of a transfer block. If SPIF
@@ -338,7 +338,7 @@ transmit and receive data, it is important to keep the Read Buffer aligned. The 
 way to do this is to perform a number of dummy reads equal to the amount of bytes
 transmitted modulo 4.
 
-![formula][6]
+![formula](http://chart.googleapis.com/chart?cht=tx&chl=\\Large sdf mod 4)
 
 
 Note that a maximum sequence of 4 bytes can be stored in the Read Buffer before the
@@ -347,13 +347,12 @@ Buffer every 4 received bytes.
 
 # 5.Architecture #
 
-![architecture][7]
+![architecture][6]
 
 
 [1]:http://opencores.org/project,simple_spi
 [2]:http://opencores.org/
 [3]:rherveille@opencores.org
 [4]:http://upload.wikimedia.org/wikipedia/commons/6/6b/SPI_timing_diagram2.svg
-[5]:https://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/uart/spi/rw-buffer.png
-[6]:http://chart.googleapis.com/chart?cht=tx&chl=\\Large Ndummy_reads=Ntransmitted_bytes mod 4
-[7]:https://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/uart/spi/architecture.png
+[5]:https://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/spi/rw-buffer.png
+[6]:https://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/spi/architecture.png
