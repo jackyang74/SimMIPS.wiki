@@ -1,9 +1,7 @@
 Welcome to the SimMIPS wiki!
+*Our website is still under construction...*
 ## `开发环境` ##
 ## `目录` ##
-
-
-
 * MIPS指令集架构的演变
 * MIPS32指令集架构简介
 * 本书的目标与组织方式
