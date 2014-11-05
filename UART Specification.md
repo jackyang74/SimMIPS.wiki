@@ -278,4 +278,4 @@ The core implements the WISNBONE SoC bus interface for communication with the sy
 
 The block diagram of the core is on the following page.
 
-![architexture](https://github.com/jackyang74/MIPS-Verilog/wiki/peripheral/uart/architecture.png)
+![architexture](https://github.com/jackyang74/SimMIPS/wiki/peripheral/uart/architecture.png)
