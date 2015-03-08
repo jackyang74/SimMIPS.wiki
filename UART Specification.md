@@ -65,7 +65,7 @@ Formula is:
 
 ![formula](http://chart.googleapis.com/chart?cht=tx&chl=\\Large x=\\frac{freq}{16*Divisor})
 
-According to the chart below, the suggested clock frequency is 1.8432 MHz. You can write DLL and DLM registers with he value from the chart.
+According to the chart below, the suggested clock frequency is **1.8432 MHz**. You can write DLL and DLM registers with he value from the chart.
 
 ## 4. Registers
 
